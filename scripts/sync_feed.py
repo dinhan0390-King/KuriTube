@@ -256,6 +256,19 @@ def main() -> None:
             if not collected and group_id in prev_videos_by_group:
                 collected = prev_videos_by_group[group_id][:max_per_channel]
                 status = "fallback-cache"
+            elif (
+                len(collected) < max_per_channel
+                and len(prev_videos_by_group.get(group_id) or []) > len(collected)
+            ):
+                # Preserve existing videos if a runner IP is geo-restricted for this channel
+                existing_ids = {x["id"] for x in collected}
+                for prev_item in prev_videos_by_group[group_id]:
+                    if prev_item.get("id") not in existing_ids:
+                        collected.append(prev_item)
+                        existing_ids.add(prev_item["id"])
+                    if len(collected) >= max_per_channel:
+                        break
+                status = "merged-cache"
             else:
                 status = "ok"
 
@@ -314,6 +327,19 @@ def main() -> None:
             if not collected and group_id in prev_videos_by_group:
                 collected = prev_videos_by_group[group_id][:max_per_channel]
                 status = "fallback-cache"
+            elif (
+                len(collected) < max_per_channel
+                and len(prev_videos_by_group.get(group_id) or []) > len(collected)
+            ):
+                # Preserve existing videos if a runner IP is geo-restricted for this channel
+                existing_ids = {x["id"] for x in collected}
+                for prev_item in prev_videos_by_group[group_id]:
+                    if prev_item.get("id") not in existing_ids:
+                        collected.append(prev_item)
+                        existing_ids.add(prev_item["id"])
+                    if len(collected) >= max_per_channel:
+                        break
+                status = "merged-cache"
             else:
                 status = "ok"
 
