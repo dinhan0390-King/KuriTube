@@ -1,6 +1,10 @@
 import { Capacitor, CapacitorHttp } from '@capacitor/core';
 
-export async function fetchText(url: string, timeoutMs = 12000): Promise<string> {
+export async function fetchText(
+  url: string,
+  timeoutMs = 12000,
+  extraHeaders?: Record<string, string>,
+): Promise<string> {
   if (Capacitor.isNativePlatform()) {
     const response = await CapacitorHttp.get({
       url,
@@ -8,7 +12,8 @@ export async function fetchText(url: string, timeoutMs = 12000): Promise<string>
       readTimeout: timeoutMs,
       headers: {
         'Cache-Control': 'no-cache',
-        'Accept-Language': 'vi,en;q=0.9',
+        'Accept-Language': 'vi,ja;q=0.9,en;q=0.8',
+        ...(extraHeaders ?? {}),
       },
     });
     if (response.status < 200 || response.status >= 300) {

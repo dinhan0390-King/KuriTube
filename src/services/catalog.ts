@@ -10,6 +10,7 @@ import { fetchText } from './http';
 import {
   extractPlaylistId,
   extractVideoId,
+  fetchChannelVideosFromPage,
   fetchRssVideos,
   fetchVideoOEmbed,
   getThumbnailUrl,
@@ -229,7 +230,32 @@ export async function refreshCatalog(): Promise<CatalogState> {
       const feedUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${encodeURIComponent(
         channelId,
       )}`;
-      return fetchRssVideos(feedUrl, groupName, groupId, groupName, allowShorts);
+      let rssItems: VideoItem[] = [];
+      let rssFailed = false;
+      try {
+        rssItems = await fetchRssVideos(feedUrl, groupName, groupId, groupName, allowShorts);
+      } catch {
+        rssFailed = true;
+      }
+
+      if (rssFailed || (!allowShorts && rssItems.length < 5)) {
+        try {
+          const pageItems = await fetchChannelVideosFromPage(
+            channelId,
+            groupName,
+            groupId,
+            groupName,
+            20,
+          );
+          if (pageItems.length > 0) {
+            return pageItems;
+          }
+        } catch {
+          // Fall back to RSS items if page fetch fails
+        }
+      }
+
+      return rssItems;
     },
   );
 
