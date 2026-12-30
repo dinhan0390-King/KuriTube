@@ -1,7 +1,7 @@
 {
   "version": 1,
   "appTitle": "KuriTube",
-  "generatedAt": "2026-12-30T07:46:40Z",
+  "generatedAt": "2026-12-30T07:48:11Z",
   "minDurationSeconds": 600,
   "maxVideosPerChannel": 15,
   "groups": [
@@ -9,7 +9,7 @@
       "id": "all",
       "name": "Tất cả",
       "icon": "✨",
-      "count": 182
+      "count": 168
     },
     {
       "id": "group:thomas-friends",
@@ -97,7 +97,7 @@
     {
       "id": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
       "name": "Cảm xúc · Daniel Tiger",
-      "count": 15,
+      "count": 1,
       "icon": "🐯",
       "color": "#fb923c"
     }
@@ -1774,36 +1774,6 @@
       "durationText": "58:45"
     },
     {
-      "id": "sg5wq19Bync",
-      "title": "Trying New Things with Daniel and Baby Margaret | Full Episodes | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/sg5wq19Bync/hqdefault.jpg",
-      "durationSeconds": 3746,
-      "durationText": "1:02:26"
-    },
-    {
-      "id": "u5tIotXpZ2M",
-      "title": "Christmas Eve with Daniel Tiger! | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/u5tIotXpZ2M/hqdefault.jpg",
-      "durationSeconds": 922,
-      "durationText": "15:22"
-    },
-    {
-      "id": "QEOSivsCwmc",
-      "title": "Merry Christmas from Daniel Tiger | Holiday Bedtime | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/QEOSivsCwmc/hqdefault.jpg",
-      "durationSeconds": 3696,
-      "durationText": "1:01:36"
-    },
-    {
       "id": "_JEnHH6qh4Q",
       "title": "Daniel Gets Excited for the Holidays! | Daniel Tiger's Neighbourhood",
       "channelName": "Cảm xúc · Daniel Tiger",
@@ -1812,116 +1782,6 @@
       "thumbnail": "https://i.ytimg.com/vi/_JEnHH6qh4Q/hqdefault.jpg",
       "durationSeconds": 922,
       "durationText": "15:22"
-    },
-    {
-      "id": "L24BbFnWjP8",
-      "title": "Daniel Tiger's Holiday Celebration | Full Episodes | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/L24BbFnWjP8/hqdefault.jpg",
-      "durationSeconds": 3698,
-      "durationText": "1:01:38"
-    },
-    {
-      "id": "p-Qw9ntXy_s",
-      "title": "Snow Day Fun with Daniel Tiger and Baby Margaret! | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/p-Qw9ntXy_s/hqdefault.jpg",
-      "durationSeconds": 1235,
-      "durationText": "20:35"
-    },
-    {
-      "id": "EuTmVnABgNg",
-      "title": "Daniel is Thankful for Family! @DanielTigersNeighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/EuTmVnABgNg/hqdefault.jpg",
-      "durationSeconds": 3746,
-      "durationText": "1:02:26"
-    },
-    {
-      "id": "l_Ko1z59PE8",
-      "title": "Daniel Learns to Be a Good Friend! @DanielTigersNeighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/l_Ko1z59PE8/hqdefault.jpg",
-      "durationSeconds": 942,
-      "durationText": "15:42"
-    },
-    {
-      "id": "1DgGuZ8jSR0",
-      "title": "Celebrate Fall with Daniel! | Full Episodes | @DanielTigersNeighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/1DgGuZ8jSR0/hqdefault.jpg",
-      "durationSeconds": 3699,
-      "durationText": "1:01:39"
-    },
-    {
-      "id": "WlYB7PfHnx4",
-      "title": "Daniel Learns About Thanksgiving! | Arts and Crafts @DanielTigersNeighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/WlYB7PfHnx4/hqdefault.jpg",
-      "durationSeconds": 899,
-      "durationText": "14:59"
-    },
-    {
-      "id": "ZG9SqDe-_zM",
-      "title": "Daniel Has BIG Emotions! | @DanielTigersNeighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/ZG9SqDe-_zM/hqdefault.jpg",
-      "durationSeconds": 3698,
-      "durationText": "1:01:38"
-    },
-    {
-      "id": "_5qtsA25HRI",
-      "title": "Happy Halloween with Daniel! | @DanielTigersNeighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/_5qtsA25HRI/hqdefault.jpg",
-      "durationSeconds": 904,
-      "durationText": "15:04"
-    },
-    {
-      "id": "Kx7q23v1pPo",
-      "title": "Daniel Brushes His Teeth With His Baby Sister! | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/Kx7q23v1pPo/hqdefault.jpg",
-      "durationSeconds": 990,
-      "durationText": "16:30"
-    },
-    {
-      "id": "vCUjpjjava8",
-      "title": "Celebrate Halloween with Daniel! | Halloween for Kids | @DanielTigersNeighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/vCUjpjjava8/hqdefault.jpg",
-      "durationSeconds": 3732,
-      "durationText": "1:02:12"
-    },
-    {
-      "id": "dFI1iOLAW0I",
-      "title": "Daniel Changes his Baby Sisters Diaper! | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/dFI1iOLAW0I/hqdefault.jpg",
-      "durationSeconds": 960,
-      "durationText": "16:00"
     }
   ]
 }
