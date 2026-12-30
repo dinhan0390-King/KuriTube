@@ -1,0 +1,19 @@
+{
+  "appTitle": "KuriTube",
+  "allowShorts": false,
+  "channels": [],
+  "playlists": [],
+  "videos": [
+    {
+      "url": "https://www.youtube.com/watch?v=ArkvUowYr_A&list=RDArkvUowYr_A&start_radio=1",
+      "title": "Chasing Rainbows + 30 Minutes of Kids Songs! | Thomas & Friends™ All Engines Go!",
+      "group": "Thomas & Friends"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=cbsWVsJ-P_o&list=RDcbsWVsJ-P_o&start_radio=1",
+      "title": "A Partner on the Rails + 30 Minutes of Kids Songs! | Thomas & Friends™ All Engines Go!",
+      "group": "Thomas & Friends"
+    }
+  ],
+  "blockedVideoIds": []
+}
