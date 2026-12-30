@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Capacitor, type PluginListenerHandle } from '@capacitor/core';
 import {
+  AlertCircle,
   ArrowLeft,
   Eye,
   EyeOff,
+  Loader2,
   Pause,
   Play,
   Repeat,
@@ -10,9 +13,9 @@ import {
   RotateCw,
   SkipBack,
   SkipForward,
-  AlertCircle,
 } from 'lucide-react';
 import { useRemoteKeys } from '../hooks/useRemoteKeys';
+import { NativePlayer } from '../services/nativePlayer';
 import type { KuriKey, VideoItem } from '../types/kuritube';
 
 interface YTPlayerInstance {
@@ -105,6 +108,7 @@ type OsdZone = 'top' | 'controls' | 'upnext';
 const STATE_ENDED = 0;
 const STATE_PLAYING = 1;
 const STATE_PAUSED = 2;
+const STATE_BUFFERING = 3;
 
 export function VideoPlayer({
   videos,
@@ -132,6 +136,13 @@ export function VideoPlayer({
   const hideTimerRef = useRef<number | null>(null);
   const seekBadgeTimerRef = useRef<number | null>(null);
   const readyRef = useRef(false);
+  const currentTimeRef = useRef(0);
+  const durationRef = useRef(0);
+  const playerStateRef = useRef(-1);
+
+  const [forceIframeFallback, setForceIframeFallback] = useState(false);
+  const isNativePlatform = Capacitor.isNativePlatform();
+  const useNative = isNativePlatform && !forceIframeFallback;
 
   const [playerState, setPlayerState] = useState<number>(-1);
   const [currentTime, setCurrentTime] = useState(0);
@@ -139,6 +150,7 @@ export function VideoPlayer({
   const [osdVisible, setOsdVisible] = useState(true);
   const [repeatOne, setRepeatOne] = useState(false);
   const [errorCode, setErrorCode] = useState<number | null>(null);
+  const [errorDetail, setErrorDetail] = useState<string | null>(null);
   const [reloadNonce, setReloadNonce] = useState(0);
   const [endCountdown, setEndCountdown] = useState<number | null>(null);
   const [seekBadge, setSeekBadge] = useState<string | null>(null);
@@ -154,6 +166,18 @@ export function VideoPlayer({
   useEffect(() => {
     repeatOneRef.current = repeatOne;
   }, [repeatOne]);
+
+  useEffect(() => {
+    currentTimeRef.current = currentTime;
+  }, [currentTime]);
+
+  useEffect(() => {
+    durationRef.current = duration;
+  }, [duration]);
+
+  useEffect(() => {
+    playerStateRef.current = playerState;
+  }, [playerState]);
 
   const upNextRefs = useRef<Array<HTMLButtonElement | null>>([]);
   useEffect(() => {
@@ -189,21 +213,112 @@ export function VideoPlayer({
     [scheduleHideOsd, clearHideTimer],
   );
 
-  // Reset UI states on video change
+  // Reset fallback flag whenever switching to a new video so ad-free native player is always tried first
+  useEffect(() => {
+    setForceIframeFallback(false);
+  }, [video.id]);
+
+  // Reset UI states on video change or reload
   useEffect(() => {
     setErrorCode(null);
+    setErrorDetail(null);
     setEndCountdown(null);
     setCurrentTime(0);
     setDuration(0);
-    setPlayerState(-1);
+    setPlayerState(STATE_BUFFERING);
     setOsdZone('controls');
     setCtrlIdx(2);
     setUpNextIdx(0);
     revealOsd(true);
-  }, [video.id, reloadNonce, revealOsd]);
+  }, [video.id, reloadNonce, forceIframeFallback, revealOsd]);
 
-  // Mount YouTube IFrame Player
+  // ── Native Ad-Free ExoPlayer (NewPipeExtractor) ──
   useEffect(() => {
+    if (!useNative) {
+      return;
+    }
+
+    let cancelled = false;
+    document.body.classList.add('native-player-active');
+    const handles: PluginListenerHandle[] = [];
+
+    const setup = async () => {
+      const stateHandle = await NativePlayer.addListener('playerState', (ev) => {
+        if (cancelled) return;
+        if (ev.state === 'buffering') {
+          setPlayerState(STATE_BUFFERING);
+        } else if (ev.state === 'playing') {
+          setPlayerState(STATE_PLAYING);
+          setErrorCode(null);
+          setErrorDetail(null);
+          setEndCountdown(null);
+          scheduleHideOsd();
+        } else if (ev.state === 'paused') {
+          setPlayerState(STATE_PAUSED);
+          setOsdVisible(true);
+          clearHideTimer();
+        } else if (ev.state === 'ended') {
+          setPlayerState(STATE_ENDED);
+          if (repeatOneRef.current) {
+            void NativePlayer.seekTo({ seconds: 0 }).then(() => NativePlayer.play());
+          } else {
+            setOsdVisible(true);
+            clearHideTimer();
+            setEndIdx(0);
+            setEndCountdown(3);
+          }
+        } else if (ev.state === 'error') {
+          setErrorCode(500);
+          setErrorDetail(ev.message ?? null);
+          setErrIdx(0);
+          clearHideTimer();
+        }
+      });
+
+      const progressHandle = await NativePlayer.addListener('playerProgress', (ev) => {
+        if (cancelled) return;
+        if (Number.isFinite(ev.currentTime)) setCurrentTime(ev.currentTime);
+        if (Number.isFinite(ev.duration) && ev.duration > 0) setDuration(ev.duration);
+      });
+
+      if (cancelled) {
+        await stateHandle.remove();
+        await progressHandle.remove();
+        return;
+      }
+
+      handles.push(stateHandle, progressHandle);
+      try {
+        await NativePlayer.load({ videoId: video.id });
+      } catch (err) {
+        if (!cancelled) {
+          setErrorCode(500);
+          setErrorDetail(err instanceof Error ? err.message : null);
+          setErrIdx(0);
+          clearHideTimer();
+        }
+      }
+    };
+
+    void setup();
+
+    return () => {
+      cancelled = true;
+      clearHideTimer();
+      document.body.classList.remove('native-player-active');
+      for (const h of handles) {
+        void h.remove();
+      }
+      void NativePlayer.stop();
+    };
+  }, [useNative, video.id, reloadNonce, scheduleHideOsd, clearHideTimer]);
+
+  // ── Fallback / Desktop Web: YouTube IFrame Player ──
+  useEffect(() => {
+    if (useNative) {
+      return;
+    }
+
     let cancelled = false;
     readyRef.current = false;
 
@@ -220,10 +335,7 @@ export function VideoPlayer({
       if (iframe) {
         iframe.setAttribute('tabindex', '-1');
         iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-        iframe.setAttribute(
-          'allow',
-          'autoplay; encrypted-media; picture-in-picture',
-        );
+        iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
         iframe.style.pointerEvents = 'none';
         iframe.style.border = '0';
         iframe.style.width = '100%';
@@ -317,10 +429,11 @@ export function VideoPlayer({
       }
       playerRef.current = null;
     };
-  }, [video.id, reloadNonce, scheduleHideOsd, clearHideTimer]);
+  }, [useNative, video.id, reloadNonce, scheduleHideOsd, clearHideTimer]);
 
-  // Poll playback progress while active
+  // Poll playback progress for IFrame mode
   useEffect(() => {
+    if (useNative) return;
     const id = window.setInterval(() => {
       const p = playerRef.current;
       if (!p || !readyRef.current) return;
@@ -334,7 +447,7 @@ export function VideoPlayer({
       }
     }, 500);
     return () => window.clearInterval(id);
-  }, []);
+  }, [useNative]);
 
   // End-of-video auto-next countdown
   useEffect(() => {
@@ -372,6 +485,16 @@ export function VideoPlayer({
 
   const seekBy = useCallback(
     (delta: number) => {
+      if (useNative) {
+        const cur = currentTimeRef.current || 0;
+        const dur = durationRef.current || 0;
+        const next = Math.max(0, dur > 0 ? Math.min(dur - 0.5, cur + delta) : cur + delta);
+        void NativePlayer.seekTo({ seconds: next });
+        setCurrentTime(next);
+        showSeekFeedback(delta > 0 ? `+${delta}s` : `${delta}s`);
+        return;
+      }
+
       const p = playerRef.current;
       if (!p || !readyRef.current) return;
       try {
@@ -385,10 +508,21 @@ export function VideoPlayer({
         // Ignore
       }
     },
-    [showSeekFeedback],
+    [useNative, showSeekFeedback],
   );
 
   const togglePlay = useCallback(() => {
+    if (useNative) {
+      if (playerStateRef.current === STATE_PLAYING) {
+        void NativePlayer.pause();
+        revealOsd(false);
+      } else {
+        void NativePlayer.play();
+        revealOsd(true);
+      }
+      return;
+    }
+
     const p = playerRef.current;
     if (!p || !readyRef.current) return;
     try {
@@ -403,12 +537,20 @@ export function VideoPlayer({
     } catch {
       // Ignore
     }
-  }, [revealOsd]);
+  }, [useNative, revealOsd]);
 
   const replayCurrent = useCallback(() => {
-    const p = playerRef.current;
     setEndCountdown(null);
     setErrorCode(null);
+    setErrorDetail(null);
+
+    if (useNative) {
+      void NativePlayer.seekTo({ seconds: 0 }).then(() => NativePlayer.play());
+      revealOsd(true);
+      return;
+    }
+
+    const p = playerRef.current;
     if (p && readyRef.current) {
       try {
         p.seekTo(0, true);
@@ -420,7 +562,7 @@ export function VideoPlayer({
       }
     }
     setReloadNonce((n) => n + 1);
-  }, [revealOsd]);
+  }, [useNative, revealOsd]);
 
   const activateControl = useCallback(
     (idx: number) => {
@@ -451,6 +593,25 @@ export function VideoPlayer({
     [playerState, prevIndex, nextIndex, onChangeIndex, seekBy, togglePlay, revealOsd],
   );
 
+  const canOfferFallback = useNative && errorCode !== null;
+  const errButtonCount = canOfferFallback ? 4 : 3;
+
+  const activateErrorButton = useCallback(
+    (idx: number) => {
+      if (canOfferFallback) {
+        if (idx === 0) setReloadNonce((n) => n + 1);
+        else if (idx === 1) setForceIframeFallback(true);
+        else if (idx === 2) onChangeIndex(nextIndex);
+        else onBack();
+      } else {
+        if (idx === 0) setReloadNonce((n) => n + 1);
+        else if (idx === 1) onChangeIndex(nextIndex);
+        else onBack();
+      }
+    },
+    [canOfferFallback, nextIndex, onChangeIndex, onBack],
+  );
+
   const handleKey = useCallback(
     (key: KuriKey) => {
       if (key === 'Back') {
@@ -460,12 +621,8 @@ export function VideoPlayer({
 
       if (errorCode !== null) {
         if (key === 'ArrowLeft') setErrIdx((i) => Math.max(0, i - 1));
-        else if (key === 'ArrowRight') setErrIdx((i) => Math.min(2, i + 1));
-        else if (key === 'Enter') {
-          if (errIdx === 0) setReloadNonce((n) => n + 1);
-          else if (errIdx === 1) onChangeIndex(nextIndex);
-          else onBack();
-        }
+        else if (key === 'ArrowRight') setErrIdx((i) => Math.min(errButtonCount - 1, i + 1));
+        else if (key === 'Enter') activateErrorButton(errIdx);
         return;
       }
 
@@ -501,7 +658,6 @@ export function VideoPlayer({
         return;
       }
 
-      // Hidden OSD shortcut keys
       if (!osdVisible) {
         if (key === 'Enter') {
           togglePlay();
@@ -515,7 +671,6 @@ export function VideoPlayer({
         return;
       }
 
-      // OSD visible navigation
       if (playerState === STATE_PLAYING) {
         scheduleHideOsd();
       }
@@ -563,6 +718,8 @@ export function VideoPlayer({
       onBack,
       errorCode,
       errIdx,
+      errButtonCount,
+      activateErrorButton,
       endCountdown,
       endIdx,
       nextVideo,
@@ -590,16 +747,30 @@ export function VideoPlayer({
 
   const isPlaying = playerState === STATE_PLAYING;
   const isPaused = playerState === STATE_PAUSED;
+  const isInitialLoading =
+    useNative &&
+    errorCode === null &&
+    endCountdown === null &&
+    playerState === STATE_BUFFERING &&
+    currentTime < 0.2;
   const showOverlay = osdVisible || isPaused || endCountdown !== null || errorCode !== null;
   const progressPct = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0;
 
   const handleProgressClick = (e: React.MouseEvent<HTMLDivElement>) => {
     e.stopPropagation();
-    const p = playerRef.current;
-    if (!p || !readyRef.current || duration <= 0) return;
+    if (duration <= 0) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     const target = ratio * duration;
+    if (useNative) {
+      void NativePlayer.seekTo({ seconds: target });
+      setCurrentTime(target);
+      revealOsd(isPlaying);
+      return;
+    }
+
+    const p = playerRef.current;
+    if (!p || !readyRef.current) return;
     try {
       p.seekTo(target, true);
       setCurrentTime(target);
@@ -611,14 +782,22 @@ export function VideoPlayer({
 
   return (
     <div className="player-screen">
-      {/* YouTube IFrame host (pointer-events disabled via CSS & JS) */}
-      <div ref={playerMountRef} className="player-iframe-host" />
+      {/* Fallback / Desktop Web YouTube IFrame host */}
+      {!useNative && <div ref={playerMountRef} className="player-iframe-host" />}
 
-      {/* Solid pause backdrop to completely mask YouTube's pause recommendations */}
-      {isPaused && endCountdown === null && errorCode === null && (
+      {/* Pause backdrop masks YouTube's pause recommendations in IFrame mode */}
+      {!useNative && isPaused && endCountdown === null && errorCode === null && (
         <div className="pause-backdrop" aria-hidden="true">
           <img src={video.thumbnail} alt="" className="pause-backdrop-img" />
           <div className="pause-backdrop-scrim" />
+        </div>
+      )}
+
+      {/* Initial loading indicator for ad-free native ExoPlayer */}
+      {isInitialLoading && (
+        <div className="player-loading-overlay">
+          <Loader2 size={44} className="spin" />
+          <span>Đang tải video HD không quảng cáo...</span>
         </div>
       )}
 
@@ -647,28 +826,46 @@ export function VideoPlayer({
           <div className="player-modal-card">
             <AlertCircle size={48} className="modal-icon-warn" />
             <h2>Video này tạm chưa phát được</h2>
-            <p>Bé có thể bấm thử lại hoặc chuyển sang video tiếp theo nhé.</p>
+            <p>
+              {errorDetail
+                ? `Chi tiết: ${errorDetail}`
+                : 'Bé có thể bấm thử lại hoặc chuyển sang video tiếp theo nhé.'}
+            </p>
             <div className="modal-actions">
               <button
                 type="button"
                 className={`modal-btn is-primary ${errIdx === 0 ? 'is-focused' : ''}`}
-                onClick={() => setReloadNonce((n) => n + 1)}
+                onClick={() => activateErrorButton(0)}
               >
                 <RotateCcw size={20} />
                 <span>Thử lại</span>
               </button>
+              {canOfferFallback && (
+                <button
+                  type="button"
+                  className={`modal-btn ${errIdx === 1 ? 'is-focused' : ''}`}
+                  onClick={() => activateErrorButton(1)}
+                >
+                  <Play size={20} />
+                  <span>Phát dự phòng</span>
+                </button>
+              )}
               <button
                 type="button"
-                className={`modal-btn ${errIdx === 1 ? 'is-focused' : ''}`}
-                onClick={() => onChangeIndex(nextIndex)}
+                className={`modal-btn ${
+                  errIdx === (canOfferFallback ? 2 : 1) ? 'is-focused' : ''
+                }`}
+                onClick={() => activateErrorButton(canOfferFallback ? 2 : 1)}
               >
                 <SkipForward size={20} />
                 <span>Video tiếp theo</span>
               </button>
               <button
                 type="button"
-                className={`modal-btn ${errIdx === 2 ? 'is-focused' : ''}`}
-                onClick={onBack}
+                className={`modal-btn ${
+                  errIdx === (canOfferFallback ? 3 : 2) ? 'is-focused' : ''
+                }`}
+                onClick={() => activateErrorButton(canOfferFallback ? 3 : 2)}
               >
                 <ArrowLeft size={20} />
                 <span>Quay lại</span>
@@ -678,7 +875,7 @@ export function VideoPlayer({
         </div>
       )}
 
-      {/* End-of-video Countdown Overlay (blocks YouTube end-screen recommendations) */}
+      {/* End-of-video Countdown Overlay */}
       {endCountdown !== null && errorCode === null && (
         <div className="player-modal-overlay">
           <div className="player-modal-card">
@@ -767,7 +964,10 @@ export function VideoPlayer({
 
             <div className="osd-title-wrap">
               <div className="osd-title">{video.title}</div>
-              <div className="osd-channel">{video.channelName}</div>
+              <div className="osd-channel">
+                {video.channelName}
+                {useNative ? ' · HD không quảng cáo' : ' · Dự phòng'}
+              </div>
             </div>
 
             <button

@@ -508,6 +508,35 @@ body.tv-mode .is-focused {
   font-size: 56px;
 }
 
+/* ── Native Ad-Free ExoPlayer Transparency ── */
+html:has(body.native-player-active),
+body.native-player-active,
+body.native-player-active #root,
+body.native-player-active .app-root,
+body.native-player-active .player-screen {
+  background: transparent !important;
+}
+
+.player-loading-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 20px 28px;
+  border-radius: 22px;
+  background: rgba(24, 21, 18, 0.78);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+}
+
 /* ── Video Player ── */
 .player-screen {
   position: relative;

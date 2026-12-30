@@ -3,6 +3,7 @@
 Ứng dụng xem YouTube **riêng cho bé** — 1 file APK duy nhất chạy mượt trên cả **Android TV** (điều khiển remote D-pad) và **Android Tablet** (cảm ứng).
 
 - Chỉ hiển thị đúng các **video / kênh / playlist** có trong danh sách đã chọn.
+- **100% không quảng cáo**: phát trực tiếp luồng video HD (lên đến 1080p) bằng mã nguồn mở **`NewPipeExtractor`** + **`Media3 ExoPlayer`** ngay bên trong app (có nút phát dự phòng nếu cần).
 - **Không** ô tìm kiếm, **không** Shorts, **không** video đề xuất lạ, **không** bấm nhảy sang app YouTube thật.
 - Tự cập nhật danh sách từ GitHub (`config/channels.json`) — không cần cài lại APK khi thêm/bớt video!
 
