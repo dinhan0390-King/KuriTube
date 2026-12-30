@@ -1,7 +1,7 @@
 {
   "version": 1,
   "appTitle": "KuriTube",
-  "generatedAt": "2026-12-30T07:49:41Z",
+  "generatedAt": "2026-12-30T07:50:43Z",
   "minDurationSeconds": 600,
   "maxVideosPerChannel": 15,
   "groups": [
@@ -1774,6 +1774,16 @@
       "durationText": "58:45"
     },
     {
+      "id": "_JEnHH6qh4Q",
+      "title": "Daniel Gets Excited for the Holidays! | Daniel Tiger's Neighbourhood",
+      "channelName": "Cảm xúc · Daniel Tiger",
+      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
+      "groupName": "Cảm xúc · Daniel Tiger",
+      "thumbnail": "https://i.ytimg.com/vi/_JEnHH6qh4Q/hqdefault.jpg",
+      "durationSeconds": 922,
+      "durationText": "15:22"
+    },
+    {
       "id": "sg5wq19Bync",
       "title": "Trying New Things with Daniel and Baby Margaret | Full Episodes | Daniel Tiger's Neighbourhood",
       "channelName": "Cảm xúc · Daniel Tiger",
@@ -1802,16 +1812,6 @@
       "thumbnail": "https://i.ytimg.com/vi/QEOSivsCwmc/hqdefault.jpg",
       "durationSeconds": 3696,
       "durationText": "1:01:36"
-    },
-    {
-      "id": "_JEnHH6qh4Q",
-      "title": "Daniel Gets Excited for the Holidays! | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/_JEnHH6qh4Q/hqdefault.jpg",
-      "durationSeconds": 922,
-      "durationText": "15:22"
     },
     {
       "id": "L24BbFnWjP8",
