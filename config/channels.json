@@ -1,7 +1,64 @@
 {
   "appTitle": "KuriTube",
   "allowShorts": false,
-  "channels": [],
+  "channels": [
+    {
+      "name": "Toán · Numberblocks",
+      "url": "https://www.youtube.com/@Numberblocks",
+      "channelId": "UCPlwvN0w4qFSP1FllALB92w",
+      "icon": "🔢",
+      "color": "#ef4444"
+    },
+    {
+      "name": "Đọc · Alphablocks",
+      "url": "https://www.youtube.com/@officialalphablocks",
+      "channelId": "UC_qs3c0ehDvZkbiEbOj6Drg",
+      "icon": "🔤",
+      "color": "#f59e0b"
+    },
+    {
+      "name": "Khoa học · SciShow Kids",
+      "url": "https://www.youtube.com/@scishowkids",
+      "channelId": "UCRFIPG2u1DxKLNuE3y2SjHA",
+      "icon": "🔬",
+      "color": "#10b981"
+    },
+    {
+      "name": "Vẽ · Art for Kids Hub",
+      "url": "https://www.youtube.com/@artforkidshub",
+      "channelId": "UC5XMF3Inoi8R9nSI8ChOsdQ",
+      "icon": "🎨",
+      "color": "#ec4899"
+    },
+    {
+      "name": "Yoga · Cosmic Kids Yoga",
+      "url": "https://www.youtube.com/@CosmicKidsYoga",
+      "channelId": "UC5uIZ2KOZZeQDQo_Gsi_qbQ",
+      "icon": "🧘",
+      "color": "#8b5cf6"
+    },
+    {
+      "name": "Kỹ thuật · Mark Rober",
+      "url": "https://www.youtube.com/@MarkRober",
+      "channelId": "UCY1kMZp36IQSyNx_9h4mpCg",
+      "icon": "⚙️",
+      "color": "#3b82f6"
+    },
+    {
+      "name": "Kể chuyện · Storyline Online",
+      "url": "https://www.youtube.com/@StorylineOnline",
+      "channelId": "UCnBdzaRy-Ky9Vh54XJlFz1Q",
+      "icon": "📖",
+      "color": "#f97316"
+    },
+    {
+      "name": "Tiểu học · Homeschool Pop",
+      "url": "https://www.youtube.com/@HomeschoolPop",
+      "channelId": "UCfPyVJEBD7Di1YYjTdS2v8g",
+      "icon": "🏫",
+      "color": "#14b8a6"
+    }
+  ],
   "playlists": [],
   "videos": [
     {
