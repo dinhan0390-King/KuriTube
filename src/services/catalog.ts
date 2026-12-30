@@ -1,9 +1,11 @@
 import bundledConfigJson from '../../config/channels.json';
-import { CATALOG_CACHE_KEY, REMOTE_CONFIG_URL } from '../config';
+import bundledFeedJson from '../../config/feed.json';
+import { CATALOG_CACHE_KEY, REMOTE_CONFIG_URL, REMOTE_FEED_URL } from '../config';
 import type {
   CatalogState,
   GroupTab,
   RemoteConfig,
+  RemoteFeed,
   VideoItem,
 } from '../types/kuritube';
 import { fetchText } from './http';
@@ -18,6 +20,7 @@ import {
 } from './youtube';
 
 const defaultConfig = bundledConfigJson as RemoteConfig;
+const defaultFeed = bundledFeedJson as RemoteFeed;
 
 function slugifyGroup(name: string): string {
   const normalized = name
@@ -128,6 +131,15 @@ export function loadCachedCatalog(): CatalogState {
   } catch {
     // Ignore invalid cache
   }
+  if (defaultFeed && Array.isArray(defaultFeed.videos) && defaultFeed.videos.length > 0) {
+    return {
+      appTitle: defaultFeed.appTitle?.trim() || 'KuriTube',
+      videos: defaultFeed.videos,
+      groups: defaultFeed.groups,
+      fetchedAt: Date.now(),
+      source: 'bundled',
+    };
+  }
   return buildSyncFromConfig(defaultConfig, 'bundled');
 }
 
@@ -140,6 +152,31 @@ function saveCatalogCache(state: CatalogState): void {
 }
 
 export async function refreshCatalog(): Promise<CatalogState> {
+  // Fast path: 1 single request for the daily pre-synced feed.json (15 videos >= 10m per channel)
+  try {
+    const feedRaw = await fetchText(`${REMOTE_FEED_URL}?t=${Date.now()}`, 12000);
+    const feed = JSON.parse(feedRaw) as Partial<RemoteFeed>;
+    if (
+      feed &&
+      Array.isArray(feed.videos) &&
+      feed.videos.length > 0 &&
+      Array.isArray(feed.groups) &&
+      feed.groups.length > 0
+    ) {
+      const nextState: CatalogState = {
+        appTitle: feed.appTitle?.trim() || 'KuriTube',
+        videos: feed.videos,
+        groups: feed.groups,
+        fetchedAt: Date.now(),
+        source: 'remote',
+      };
+      saveCatalogCache(nextState);
+      return nextState;
+    }
+  } catch {
+    // Fall back to direct channels.json + RSS / /videos fetch below
+  }
+
   let config: RemoteConfig = defaultConfig;
   let source: 'remote' | 'bundled' = 'bundled';
 

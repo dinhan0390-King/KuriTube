@@ -341,6 +341,9 @@ export function HomeScreen({
                       loading="eager"
                       decoding="async"
                     />
+                    {video.durationText && (
+                      <span className="video-duration-badge">{video.durationText}</span>
+                    )}
                     <div className="video-play-badge" aria-hidden="true">
                       <Play size={26} fill="currentColor" strokeWidth={1.8} />
                     </div>

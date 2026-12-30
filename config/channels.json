@@ -1,6 +1,8 @@
 {
   "appTitle": "KuriTube",
   "allowShorts": false,
+  "minDurationSeconds": 600,
+  "maxVideosPerChannel": 15,
   "channels": [
     {
       "name": "Toán · Numberblocks",

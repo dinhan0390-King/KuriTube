@@ -26,6 +26,8 @@ export type VideoConfigEntry =
 export interface RemoteConfig {
   appTitle?: string;
   allowShorts?: boolean;
+  minDurationSeconds?: number;
+  maxVideosPerChannel?: number;
   channels?: ChannelConfigEntry[];
   playlists?: PlaylistConfigEntry[];
   videos?: VideoConfigEntry[];
@@ -40,6 +42,18 @@ export interface VideoItem {
   groupName: string;
   thumbnail: string;
   publishedAt?: string;
+  durationSeconds?: number;
+  durationText?: string;
+}
+
+export interface RemoteFeed {
+  version?: number;
+  appTitle?: string;
+  generatedAt?: string;
+  minDurationSeconds?: number;
+  maxVideosPerChannel?: number;
+  groups: GroupTab[];
+  videos: VideoItem[];
 }
 
 export interface GroupTab {

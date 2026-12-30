@@ -1,0 +1,46 @@
+name: Daily Sync KuriTube Feed
+
+on:
+  schedule:
+    # 06:00 JST / 04:00 VN every day
+    - cron: '0 21 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'config/channels.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-feed
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install yt-dlp
+        run: python -m pip install --upgrade yt-dlp
+
+      - name: Sync latest 15 videos (>=10m) per channel
+        run: python scripts/sync_feed.py
+
+      - name: Commit updated feed.json if changed
+        run: |
+          if git diff --quiet config/feed.json; then
+            echo "No changes in config/feed.json"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add config/feed.json
+          git commit -m "Auto-sync daily feed (15 videos >= 10m per channel)"
+          git push

@@ -1,6 +1,6 @@
 {
-  "versionCode": 4,
-  "versionName": "1.2.1",
+  "versionCode": 5,
+  "versionName": "1.3.0",
   "apkUrl": "https://github.com/dinhan0390-King/KuriTube/releases/download/latest/KuriTube.apk",
-  "notes": "Thêm Peppa Pig tiếng Nhật và tự động lấy video từ trang /videos khi YouTube RSS bị lỗi 503 (nhiều video hơn cho các kênh hay đăng Shorts)."
+  "notes": "Tự động đồng bộ mỗi ngày 15 video mới nhất dài trên 10 phút cho mỗi kênh, hiển thị thời lượng video và tự làm mới khi mở lại app."
 }

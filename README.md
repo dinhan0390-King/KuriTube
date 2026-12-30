@@ -23,6 +23,15 @@ Từ phiên bản **v1.2.0** trở đi, KuriTube tự kiểm tra file **[`config
 
 ---
 
+## Tự động đồng bộ mỗi ngày (15 video dài ≥ 10 phút / kênh)
+
+Mỗi ngày lúc **06:00 sáng (giờ Nhật) / 04:00 sáng (giờ Việt Nam)**, GitHub Actions workflow **[`.github/workflows/sync-feed.yml`](./.github/workflows/sync-feed.yml)** tự chạy [`scripts/sync_feed.py`](./scripts/sync_feed.py) để:
+- Quét tất cả kênh trong [`config/channels.json`](./config/channels.json).
+- Giữ đúng **15 video mới nhất dài từ 10 phút trở lên (`minDurationSeconds: 600`, `maxVideosPerChannel: 15`)** cho mỗi kênh — khi kênh ra video mới ≥ 10 phút, video cũ nhất tự động bị loại bỏ.
+- Ghi kết quả vào **[`config/feed.json`](./config/feed.json)** để TV và Tablet tải cực nhanh chỉ trong 1 yêu cầu duy nhất (kèm nhãn thời lượng trên từng video).
+
+---
+
 ## Cách thêm / xóa video và kênh trên GitHub
 
 Chỉ cần sửa trực tiếp file **[`config/channels.json`](./config/channels.json)** trên GitHub, rồi mở app và bấm nút **Cập nhật** (hoặc mở lại app là tự đồng bộ ngầm).

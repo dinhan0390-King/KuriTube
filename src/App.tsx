@@ -30,6 +30,7 @@ export function App() {
   });
 
   const toastTimerRef = useRef<number | null>(null);
+  const lastSyncAtRef = useRef<number>(0);
   const activeVideoRef = useRef<number | null>(activeVideoIndex);
   const updateModalOpenRef = useRef<boolean>(updateModalOpen);
 
@@ -59,6 +60,7 @@ export function App() {
         ]);
         setCatalog(next);
         setAvailableUpdate(updateInfo);
+        lastSyncAtRef.current = Date.now();
         if (manual) {
           if (updateInfo) {
             showToast(`Đã có KuriTube v${updateInfo.remote.versionName}!`);
@@ -85,6 +87,48 @@ export function App() {
   useEffect(() => {
     void cleanupOldApk();
     void syncCatalog(false);
+  }, [syncCatalog]);
+
+  // Auto-refresh daily when TV/Tablet stays awake or resumes from background
+  useEffect(() => {
+    const STALE_MS = 60 * 60 * 1000; // 1 hour
+    const TIMER_MS = 6 * 60 * 60 * 1000; // 6 hours
+
+    const maybeRefresh = () => {
+      if (Date.now() - lastSyncAtRef.current > STALE_MS) {
+        void syncCatalog(false);
+      }
+    };
+
+    const onVisibility = () => {
+      if (document.visibilityState === 'visible') {
+        maybeRefresh();
+      }
+    };
+
+    document.addEventListener('visibilitychange', onVisibility);
+    const intervalId = window.setInterval(() => {
+      void syncCatalog(false);
+    }, TIMER_MS);
+
+    let removeAppState: (() => void) | null = null;
+    if (Capacitor.isNativePlatform()) {
+      void CapacitorApp.addListener('appStateChange', ({ isActive }) => {
+        if (isActive) {
+          maybeRefresh();
+        }
+      }).then((handle) => {
+        removeAppState = () => {
+          void handle.remove();
+        };
+      });
+    }
+
+    return () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.clearInterval(intervalId);
+      removeAppState?.();
+    };
   }, [syncCatalog]);
 
   // Reset selected group if it disappeared after refresh
@@ -132,8 +176,33 @@ export function App() {
   }, []);
 
   const visibleVideos = useMemo(() => {
-    if (selectedGroupId === 'all') return catalog.videos;
-    return catalog.videos.filter((v) => v.groupId === selectedGroupId);
+    if (selectedGroupId !== 'all') {
+      return catalog.videos.filter((v) => v.groupId === selectedGroupId);
+    }
+    // Round-robin interleave across groups so "Tất cả" showcases the newest video from every channel
+    const buckets = new Map<string, typeof catalog.videos>();
+    for (const v of catalog.videos) {
+      let arr = buckets.get(v.groupId);
+      if (!arr) {
+        arr = [];
+        buckets.set(v.groupId, arr);
+      }
+      arr.push(v);
+    }
+    const lists = Array.from(buckets.values());
+    const result: typeof catalog.videos = [];
+    let maxLen = 0;
+    for (const list of lists) {
+      if (list.length > maxLen) maxLen = list.length;
+    }
+    for (let i = 0; i < maxLen; i += 1) {
+      for (const list of lists) {
+        if (i < list.length) {
+          result.push(list[i]);
+        }
+      }
+    }
+    return result;
   }, [catalog.videos, selectedGroupId]);
 
   const safeActiveIndex =

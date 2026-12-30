@@ -1,3 +1,6 @@
+export const REMOTE_FEED_URL =
+  'https://raw.githubusercontent.com/dinhan0390-King/KuriTube/main/config/feed.json';
+
 export const REMOTE_CONFIG_URL =
   'https://raw.githubusercontent.com/dinhan0390-King/KuriTube/main/config/channels.json';
 

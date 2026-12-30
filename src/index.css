@@ -437,6 +437,21 @@ body.tv-mode .is-focused {
   display: block;
 }
 
+.video-duration-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 9px;
+  border-radius: 8px;
+  background: rgba(24, 21, 18, 0.82);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(4px);
+}
+
 .video-play-badge {
   position: absolute;
   right: 14px;

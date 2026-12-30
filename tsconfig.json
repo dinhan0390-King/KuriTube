@@ -16,5 +16,5 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["src", "config/channels.json"]
+  "include": ["src", "config/channels.json", "config/feed.json"]
 }
