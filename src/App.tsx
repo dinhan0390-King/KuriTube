@@ -2,9 +2,15 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { HomeScreen } from './components/HomeScreen';
+import { UpdateModal } from './components/UpdateModal';
 import { VideoPlayer } from './components/VideoPlayer';
 import { EYECARE_KEY } from './config';
 import { loadCachedCatalog, refreshCatalog } from './services/catalog';
+import {
+  checkForAppUpdate,
+  cleanupOldApk,
+  type UpdateAvailability,
+} from './services/updater';
 import type { CatalogState } from './types/kuritube';
 
 export function App() {
@@ -13,6 +19,8 @@ export function App() {
   const [activeVideoIndex, setActiveVideoIndex] = useState<number | null>(null);
   const [refreshing, setRefreshing] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const [availableUpdate, setAvailableUpdate] = useState<UpdateAvailability | null>(null);
+  const [updateModalOpen, setUpdateModalOpen] = useState(false);
   const [eyeCare, setEyeCare] = useState<boolean>(() => {
     try {
       return window.localStorage.getItem(EYECARE_KEY) === '1';
@@ -23,9 +31,15 @@ export function App() {
 
   const toastTimerRef = useRef<number | null>(null);
   const activeVideoRef = useRef<number | null>(activeVideoIndex);
+  const updateModalOpenRef = useRef<boolean>(updateModalOpen);
+
   useEffect(() => {
     activeVideoRef.current = activeVideoIndex;
   }, [activeVideoIndex]);
+
+  useEffect(() => {
+    updateModalOpenRef.current = updateModalOpen;
+  }, [updateModalOpen]);
 
   const showToast = useCallback((message: string) => {
     setToast(message);
@@ -39,14 +53,22 @@ export function App() {
     async (manual: boolean) => {
       setRefreshing(true);
       try {
-        const next = await refreshCatalog();
+        const [next, updateInfo] = await Promise.all([
+          refreshCatalog(),
+          checkForAppUpdate(),
+        ]);
         setCatalog(next);
+        setAvailableUpdate(updateInfo);
         if (manual) {
-          showToast(
-            next.source === 'remote'
-              ? 'Đã cập nhật danh sách'
-              : 'Đang dùng danh sách đã lưu',
-          );
+          if (updateInfo) {
+            showToast(`Đã có KuriTube v${updateInfo.remote.versionName}!`);
+          } else {
+            showToast(
+              next.source === 'remote'
+                ? 'Đã cập nhật danh sách'
+                : 'Đang dùng danh sách đã lưu',
+            );
+          }
         }
       } catch {
         if (manual) {
@@ -59,8 +81,9 @@ export function App() {
     [showToast],
   );
 
-  // Silent background refresh on startup
+  // Silent cleanup & background refresh + update check on startup
   useEffect(() => {
+    void cleanupOldApk();
     void syncCatalog(false);
   }, [syncCatalog]);
 
@@ -79,7 +102,9 @@ export function App() {
     if (!Capacitor.isNativePlatform()) return;
     let removeListener: (() => void) | null = null;
     void CapacitorApp.addListener('backButton', () => {
-      if (activeVideoRef.current !== null) {
+      if (updateModalOpenRef.current) {
+        setUpdateModalOpen(false);
+      } else if (activeVideoRef.current !== null) {
         setActiveVideoIndex(null);
       } else {
         void CapacitorApp.exitApp();
@@ -126,6 +151,8 @@ export function App() {
           selectedGroupId={selectedGroupId}
           eyeCare={eyeCare}
           refreshing={refreshing}
+          availableUpdate={availableUpdate}
+          modalOpen={updateModalOpen && availableUpdate !== null}
           onSelectGroup={(id) => {
             setSelectedGroupId(id);
             setActiveVideoIndex(null);
@@ -133,6 +160,7 @@ export function App() {
           onSelectVideo={(idx) => setActiveVideoIndex(idx)}
           onToggleEyeCare={toggleEyeCare}
           onRefresh={() => void syncCatalog(true)}
+          onOpenUpdateModal={() => setUpdateModalOpen(true)}
         />
       ) : (
         <VideoPlayer
@@ -142,6 +170,13 @@ export function App() {
           onChangeIndex={(idx) => setActiveVideoIndex(idx)}
           onToggleEyeCare={toggleEyeCare}
           onBack={() => setActiveVideoIndex(null)}
+        />
+      )}
+
+      {updateModalOpen && availableUpdate && (
+        <UpdateModal
+          update={availableUpdate}
+          onClose={() => setUpdateModalOpen(false)}
         />
       )}
 

@@ -55,6 +55,18 @@ jobs:
       - name: Sync Capacitor Android
         run: npx cap sync android
 
+      - name: Restore Android debug keystore (consistent signing for self-update)
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_B64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            mkdir -p "$HOME/.android"
+            echo "$KEYSTORE_B64" | base64 -d > "$HOME/.android/debug.keystore"
+            echo "Restored shared debug.keystore"
+          else
+            echo "ANDROID_DEBUG_KEYSTORE_B64 not set; using default runner keystore"
+          fi
+
       - name: Build APK (debug)
         working-directory: android
         run: |

@@ -14,6 +14,15 @@
 
 ---
 
+## Tự cập nhật app ngay trong KuriTube (không cần mở trình duyệt tải lại)
+
+Từ phiên bản **v1.2.0** trở đi, KuriTube tự kiểm tra file **[`config/version.json`](./config/version.json)** trên GitHub mỗi khi mở app (hoặc khi bấm **Cập nhật**):
+- Khi có bản mới hơn (`versionCode` lớn hơn), nút **`Bản mới vX.Y.Z`** sẽ hiện ngay trên thanh đầu màn hình chính.
+- Bấm **`Bản mới`** → **`Cập nhật ngay`** để app tự tải APK kèm thanh tiến trình và mở trình cài đặt Android (hỗ trợ cả **cảm ứng Tablet** lẫn **remote Android TV**).
+- Lần đầu tiên cập nhật trong app, Android sẽ hỏi bật quyền **"Cho phép từ nguồn này"** cho KuriTube — chỉ cần bật 1 lần là các lần sau bấm 1 nút là xong.
+
+---
+
 ## Cách thêm / xóa video và kênh trên GitHub
 
 Chỉ cần sửa trực tiếp file **[`config/channels.json`](./config/channels.json)** trên GitHub, rồi mở app và bấm nút **Cập nhật** (hoặc mở lại app là tự đồng bộ ngầm).

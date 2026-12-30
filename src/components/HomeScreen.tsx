@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Eye, EyeOff, Play, RefreshCw, Sparkles } from 'lucide-react';
+import { Download, Eye, EyeOff, Play, RefreshCw, Sparkles } from 'lucide-react';
 import { useRemoteKeys } from '../hooks/useRemoteKeys';
+import type { UpdateAvailability } from '../services/updater';
 import type { GroupTab, KuriKey, VideoItem } from '../types/kuritube';
 
 interface HomeScreenProps {
@@ -10,10 +11,13 @@ interface HomeScreenProps {
   selectedGroupId: string;
   eyeCare: boolean;
   refreshing: boolean;
+  availableUpdate: UpdateAvailability | null;
+  modalOpen: boolean;
   onSelectGroup: (groupId: string) => void;
   onSelectVideo: (videoIndex: number) => void;
   onToggleEyeCare: () => void;
   onRefresh: () => void;
+  onOpenUpdateModal: () => void;
 }
 
 type FocusZone = 'header' | 'groups' | 'grid';
@@ -25,14 +29,21 @@ export function HomeScreen({
   selectedGroupId,
   eyeCare,
   refreshing,
+  availableUpdate,
+  modalOpen,
   onSelectGroup,
   onSelectVideo,
   onToggleEyeCare,
   onRefresh,
+  onOpenUpdateModal,
 }: HomeScreenProps) {
   const showGroups = groups.length > 2;
+  const headerCount = availableUpdate ? 3 : 2;
+  const eyeCareBtnIdx = availableUpdate ? 1 : 0;
+  const refreshBtnIdx = availableUpdate ? 2 : 1;
+
   const [zone, setZone] = useState<FocusZone>(videos.length > 0 ? 'grid' : 'header');
-  const [headerIdx, setHeaderIdx] = useState(1);
+  const [headerIdx, setHeaderIdx] = useState(refreshBtnIdx);
   const [groupIdx, setGroupIdx] = useState(0);
   const [gridIdx, setGridIdx] = useState(0);
 
@@ -44,6 +55,10 @@ export function HomeScreen({
     const idx = groups.findIndex((g) => g.id === selectedGroupId);
     if (idx >= 0) setGroupIdx(idx);
   }, [groups, selectedGroupId]);
+
+  useEffect(() => {
+    setHeaderIdx((i) => Math.min(i, headerCount - 1));
+  }, [headerCount]);
 
   useEffect(() => {
     if (videos.length === 0) {
@@ -80,6 +95,8 @@ export function HomeScreen({
 
   const handleKey = useCallback(
     (key: KuriKey) => {
+      if (modalOpen) return;
+
       if (key === 'ArrowLeft') {
         if (zone === 'header') {
           setHeaderIdx((i) => Math.max(0, i - 1));
@@ -93,7 +110,7 @@ export function HomeScreen({
 
       if (key === 'ArrowRight') {
         if (zone === 'header') {
-          setHeaderIdx((i) => Math.min(1, i + 1));
+          setHeaderIdx((i) => Math.min(headerCount - 1, i + 1));
         } else if (zone === 'groups') {
           setGroupIdx((i) => Math.min(groups.length - 1, i + 1));
         } else if (zone === 'grid') {
@@ -135,7 +152,8 @@ export function HomeScreen({
 
       if (key === 'Enter') {
         if (zone === 'header') {
-          if (headerIdx === 0) onToggleEyeCare();
+          if (availableUpdate && headerIdx === 0) onOpenUpdateModal();
+          else if (headerIdx === eyeCareBtnIdx) onToggleEyeCare();
           else onRefresh();
         } else if (zone === 'groups') {
           const group = groups[groupIdx];
@@ -149,14 +167,19 @@ export function HomeScreen({
       }
     },
     [
+      modalOpen,
       zone,
       headerIdx,
+      headerCount,
+      eyeCareBtnIdx,
+      availableUpdate,
       groupIdx,
       gridIdx,
       groups,
       videos,
       showGroups,
       measureColumns,
+      onOpenUpdateModal,
       onToggleEyeCare,
       onRefresh,
       onSelectGroup,
@@ -193,17 +216,38 @@ export function HomeScreen({
         </div>
 
         <div className="header-actions">
+          {availableUpdate && (
+            <button
+              ref={(el) => {
+                headerRefs.current[0] = el;
+              }}
+              type="button"
+              className={`icon-pill-btn is-update ${
+                zone === 'header' && headerIdx === 0 ? 'is-focused' : ''
+              }`}
+              onClick={() => {
+                setZone('header');
+                setHeaderIdx(0);
+                onOpenUpdateModal();
+              }}
+              aria-label={`Cập nhật phiên bản mới v${availableUpdate.remote.versionName}`}
+            >
+              <Download size={20} />
+              <span>Bản mới v{availableUpdate.remote.versionName}</span>
+            </button>
+          )}
+
           <button
             ref={(el) => {
-              headerRefs.current[0] = el;
+              headerRefs.current[eyeCareBtnIdx] = el;
             }}
             type="button"
             className={`icon-pill-btn ${eyeCare ? 'is-active' : ''} ${
-              zone === 'header' && headerIdx === 0 ? 'is-focused' : ''
+              zone === 'header' && headerIdx === eyeCareBtnIdx ? 'is-focused' : ''
             }`}
             onClick={() => {
               setZone('header');
-              setHeaderIdx(0);
+              setHeaderIdx(eyeCareBtnIdx);
               onToggleEyeCare();
             }}
             aria-label="Chế độ dịu mắt"
@@ -214,15 +258,15 @@ export function HomeScreen({
 
           <button
             ref={(el) => {
-              headerRefs.current[1] = el;
+              headerRefs.current[refreshBtnIdx] = el;
             }}
             type="button"
             className={`icon-pill-btn ${
-              zone === 'header' && headerIdx === 1 ? 'is-focused' : ''
+              zone === 'header' && headerIdx === refreshBtnIdx ? 'is-focused' : ''
             }`}
             onClick={() => {
               setZone('header');
-              setHeaderIdx(1);
+              setHeaderIdx(refreshBtnIdx);
               onRefresh();
             }}
             aria-label="Cập nhật danh sách"
