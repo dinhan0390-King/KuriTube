@@ -1,7 +1,7 @@
 {
   "version": 1,
   "appTitle": "KuriTube",
-  "generatedAt": "2026-12-30T07:46:40Z",
+  "generatedAt": "2026-12-30T07:49:41Z",
   "minDurationSeconds": 600,
   "maxVideosPerChannel": 15,
   "groups": [
