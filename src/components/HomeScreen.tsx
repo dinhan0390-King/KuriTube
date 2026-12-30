@@ -176,8 +176,11 @@ export function HomeScreen({
     <div className="home-screen">
       <header className="home-header">
         <div className="brand">
-          <div className="brand-badge" aria-hidden="true">
-            <Play size={22} fill="currentColor" strokeWidth={2.2} />
+          <div className="brand-badge">
+            <img src="./kuri-logo.png" alt="KuriTube" className="brand-avatar" />
+            <span className="brand-play-dot" aria-hidden="true">
+              <Play size={11} fill="currentColor" strokeWidth={2.4} />
+            </span>
           </div>
           <div className="brand-text">
             <h1 className="brand-title">{appTitle}</h1>
