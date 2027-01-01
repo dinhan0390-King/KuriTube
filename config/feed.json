@@ -1,7 +1,7 @@
 {
   "version": 1,
   "appTitle": "KuriTube",
-  "generatedAt": "2026-12-31T01:37:00Z",
+  "generatedAt": "2027-01-01T01:51:38Z",
   "minDurationSeconds": 600,
   "maxVideosPerChannel": 15,
   "groups": [
@@ -122,6 +122,16 @@
       "thumbnail": "https://i.ytimg.com/vi/cbsWVsJ-P_o/hqdefault.jpg",
       "durationSeconds": 1851,
       "durationText": "30:51"
+    },
+    {
+      "id": "g5gveaJmK9U",
+      "title": "New Years Eve Countdown for Kids | Learn to Count for Kids Compilation | Numberblocks",
+      "channelName": "Toán · Numberblocks",
+      "groupId": "ch:UCPlwvN0w4qFSP1FllALB92w",
+      "groupName": "Toán · Numberblocks",
+      "thumbnail": "https://i.ytimg.com/vi/g5gveaJmK9U/hqdefault.jpg",
+      "durationSeconds": 4831,
+      "durationText": "1:20:31"
     },
     {
       "id": "pVE8Ys7XzB8",
@@ -262,16 +272,6 @@
       "thumbnail": "https://i.ytimg.com/vi/grg2RYdqsN0/hqdefault.jpg",
       "durationSeconds": 4829,
       "durationText": "1:20:29"
-    },
-    {
-      "id": "_6mrVtkXgYU",
-      "title": "Giving the Gift of Kindness - Sharing and Division | Learn to Count for Kids | Numberblocks",
-      "channelName": "Toán · Numberblocks",
-      "groupId": "ch:UCPlwvN0w4qFSP1FllALB92w",
-      "groupName": "Toán · Numberblocks",
-      "thumbnail": "https://i.ytimg.com/vi/_6mrVtkXgYU/hqdefault.jpg",
-      "durationSeconds": 4568,
-      "durationText": "1:16:08"
     },
     {
       "id": "mSbQYd3jJ24",
@@ -724,6 +724,16 @@
       "durationText": "40:18"
     },
     {
+      "id": "wTGTcLB1odM",
+      "title": "Top 10 Drawing Lessons of 2026! 🎨 Art For Kids Hub",
+      "channelName": "Vẽ · Art for Kids Hub",
+      "groupId": "ch:UC5XMF3Inoi8R9nSI8ChOsdQ",
+      "groupName": "Vẽ · Art for Kids Hub",
+      "thumbnail": "https://i.ytimg.com/vi/wTGTcLB1odM/hqdefault.jpg",
+      "durationSeconds": 5211,
+      "durationText": "1:26:51"
+    },
+    {
       "id": "Uf4JhcU7KhM",
       "title": "1 Hour of Happy New Year Drawing Fun! 🎉 Art For Kids Hub",
       "channelName": "Vẽ · Art for Kids Hub",
@@ -862,16 +872,6 @@
       "thumbnail": "https://i.ytimg.com/vi/0G_FsSKlTKA/hqdefault.jpg",
       "durationSeconds": 3851,
       "durationText": "1:04:11"
-    },
-    {
-      "id": "QDU7Qr8-JUc",
-      "title": "How To Draw A Black Cat Folding Surprise",
-      "channelName": "Vẽ · Art for Kids Hub",
-      "groupId": "ch:UC5XMF3Inoi8R9nSI8ChOsdQ",
-      "groupName": "Vẽ · Art for Kids Hub",
-      "thumbnail": "https://i.ytimg.com/vi/QDU7Qr8-JUc/hqdefault.jpg",
-      "durationSeconds": 607,
-      "durationText": "10:07"
     },
     {
       "id": "KAyEZ7vq5Tk",
@@ -1474,6 +1474,16 @@
       "durationText": "1:30:08"
     },
     {
+      "id": "ruSYf3P-pHA",
+      "title": "Peppa Pig Goes to the ROLLER DISCO! 🪩 New Year's Special | BRAND NEW Stories | 3 Hours",
+      "channelName": "Peppa Pig · Tiếng Anh",
+      "groupId": "ch:UCAOtE1V7Ots4DjM8JLlrYgg",
+      "groupName": "Peppa Pig · Tiếng Anh",
+      "thumbnail": "https://i.ytimg.com/vi/ruSYf3P-pHA/hqdefault.jpg",
+      "durationSeconds": 11021,
+      "durationText": "3:03:41"
+    },
+    {
       "id": "5HR5CmjMMzg",
       "title": "Peppa Pig Sees FLYING TOAST! 🤩 Super Picnic with Super Potato! | BRAND NEW Stories | 4 Hours",
       "channelName": "Peppa Pig · Tiếng Anh",
@@ -1614,14 +1624,14 @@
       "durationText": "30:13"
     },
     {
-      "id": "GHGCuI3CoVw",
-      "title": "Peppa Pig Gets SNOWED IN! 😮 | Cozy House Day | BRAND NEW Stories | 20 Mins",
-      "channelName": "Peppa Pig · Tiếng Anh",
-      "groupId": "ch:UCAOtE1V7Ots4DjM8JLlrYgg",
-      "groupName": "Peppa Pig · Tiếng Anh",
-      "thumbnail": "https://i.ytimg.com/vi/GHGCuI3CoVw/hqdefault.jpg",
-      "durationSeconds": 1259,
-      "durationText": "20:59"
+      "id": "X46sB_gYLnA",
+      "title": "🥕おいしい おやさい たべよう! | 子ども好き嫌い | よい生活習慣 | 子ども向けアニメ | 赤ちゃんが泣き止む | ペッパピッグ - Peppa Pig Japanese",
+      "channelName": "Peppa Pig · Tiếng Nhật",
+      "groupId": "ch:UCldXjuJ7Qg8wTNktOnVXkGw",
+      "groupName": "Peppa Pig · Tiếng Nhật",
+      "thumbnail": "https://i.ytimg.com/vi/X46sB_gYLnA/hqdefault.jpg",
+      "durationSeconds": 5415,
+      "durationText": "1:30:15"
     },
     {
       "id": "hY_29xwAET0",
@@ -1762,16 +1772,6 @@
       "thumbnail": "https://i.ytimg.com/vi/IhbhnnGScjU/hqdefault.jpg",
       "durationSeconds": 3436,
       "durationText": "57:16"
-    },
-    {
-      "id": "GMptB8E1Xb8",
-      "title": "🫧しゃぼんだまで あそぼう！| シャボン玉遊び🌈 | 子ども向けアニメ | 赤ちゃんが泣き止む | ペッパピッグ - Peppa Pig Japanese",
-      "channelName": "Peppa Pig · Tiếng Nhật",
-      "groupId": "ch:UCldXjuJ7Qg8wTNktOnVXkGw",
-      "groupName": "Peppa Pig · Tiếng Nhật",
-      "thumbnail": "https://i.ytimg.com/vi/GMptB8E1Xb8/hqdefault.jpg",
-      "durationSeconds": 3525,
-      "durationText": "58:45"
     },
     {
       "id": "_JEnHH6qh4Q",
