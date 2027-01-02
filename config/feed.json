@@ -1,7 +1,7 @@
 {
   "version": 1,
   "appTitle": "KuriTube",
-  "generatedAt": "2027-01-02T03:16:34Z",
+  "generatedAt": "2027-01-02T03:21:52Z",
   "minDurationSeconds": 600,
   "maxVideosPerChannel": 15,
   "groups": [
@@ -1866,6 +1866,16 @@
       "durationText": "2:01:45"
     },
     {
+      "id": "_JEnHH6qh4Q",
+      "title": "Daniel Gets Excited for the Holidays! | Daniel Tiger's Neighbourhood",
+      "channelName": "Cảm xúc · Daniel Tiger",
+      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
+      "groupName": "Cảm xúc · Daniel Tiger",
+      "thumbnail": "https://i.ytimg.com/vi/_JEnHH6qh4Q/hqdefault.jpg",
+      "durationSeconds": 922,
+      "durationText": "15:22"
+    },
+    {
       "id": "I-MwKd0PALY",
       "title": "Happy New Year, Neighbour! | Daniel Tiger's Neighbourhood",
       "channelName": "Cảm xúc · Daniel Tiger",
@@ -1904,16 +1914,6 @@
       "thumbnail": "https://i.ytimg.com/vi/QEOSivsCwmc/hqdefault.jpg",
       "durationSeconds": 3696,
       "durationText": "1:01:36"
-    },
-    {
-      "id": "_JEnHH6qh4Q",
-      "title": "Daniel Gets Excited for the Holidays! | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/_JEnHH6qh4Q/hqdefault.jpg",
-      "durationSeconds": 922,
-      "durationText": "15:22"
     },
     {
       "id": "L24BbFnWjP8",
