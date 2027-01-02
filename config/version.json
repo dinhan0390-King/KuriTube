@@ -1,6 +1,6 @@
 {
-  "versionCode": 6,
-  "versionName": "1.4.0",
+  "versionCode": 7,
+  "versionName": "1.4.1",
   "apkUrl": "https://github.com/dinhan0390-King/KuriTube/releases/download/latest/KuriTube.apk",
-  "notes": "Phát video 100% không quảng cáo bằng NewPipeExtractor + Media3 ExoPlayer (HD 1080p mượt trên Android TV & Tablet)."
+  "notes": "Sửa lỗi không phát được video (UNPLAYABLE) trên TV & Tablet — chuyển sang luồng HD 1080p không quảng cáo cực nhanh và ổn định."
 }
