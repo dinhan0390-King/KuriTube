@@ -1,7 +1,7 @@
 {
   "version": 1,
   "appTitle": "KuriTube",
-  "generatedAt": "2027-01-01T01:51:38Z",
+  "generatedAt": "2027-01-02T01:55:06Z",
   "minDurationSeconds": 600,
   "maxVideosPerChannel": 15,
   "groups": [
@@ -122,6 +122,16 @@
       "thumbnail": "https://i.ytimg.com/vi/cbsWVsJ-P_o/hqdefault.jpg",
       "durationSeconds": 1851,
       "durationText": "30:51"
+    },
+    {
+      "id": "onbVCbqMKIA",
+      "title": "Let's Count to 10! | Learn to Count for Kids Compilation | Numberblocks",
+      "channelName": "Toán · Numberblocks",
+      "groupId": "ch:UCPlwvN0w4qFSP1FllALB92w",
+      "groupName": "Toán · Numberblocks",
+      "thumbnail": "https://i.ytimg.com/vi/onbVCbqMKIA/hqdefault.jpg",
+      "durationSeconds": 3771,
+      "durationText": "1:02:51"
     },
     {
       "id": "g5gveaJmK9U",
@@ -264,14 +274,14 @@
       "durationText": "1:03:26"
     },
     {
-      "id": "grg2RYdqsN0",
-      "title": "The Happy Holidays Numberblocks Special | Learn to Count for Kids | Number Cartoon | Numberblocks",
-      "channelName": "Toán · Numberblocks",
-      "groupId": "ch:UCPlwvN0w4qFSP1FllALB92w",
-      "groupName": "Toán · Numberblocks",
-      "thumbnail": "https://i.ytimg.com/vi/grg2RYdqsN0/hqdefault.jpg",
-      "durationSeconds": 4829,
-      "durationText": "1:20:29"
+      "id": "pCgoYYPxUFc",
+      "title": "New Year, New Stories! | Learn to Read and Spell for Kids Compilation | Alphablocks",
+      "channelName": "Đọc · Alphablocks",
+      "groupId": "ch:UC_qs3c0ehDvZkbiEbOj6Drg",
+      "groupName": "Đọc · Alphablocks",
+      "thumbnail": "https://i.ytimg.com/vi/pCgoYYPxUFc/hqdefault.jpg",
+      "durationSeconds": 2174,
+      "durationText": "36:14"
     },
     {
       "id": "mSbQYd3jJ24",
@@ -412,16 +422,6 @@
       "thumbnail": "https://i.ytimg.com/vi/rlUfhxTQdJA/hqdefault.jpg",
       "durationSeconds": 3675,
       "durationText": "1:01:15"
-    },
-    {
-      "id": "JHapKlCIeDM",
-      "title": "Foody Feasts in Alphaland | Learn to Read and Spell for Kids Compilation | Alphablocks",
-      "channelName": "Đọc · Alphablocks",
-      "groupId": "ch:UC_qs3c0ehDvZkbiEbOj6Drg",
-      "groupName": "Đọc · Alphablocks",
-      "thumbnail": "https://i.ytimg.com/vi/JHapKlCIeDM/hqdefault.jpg",
-      "durationSeconds": 2475,
-      "durationText": "41:15"
     },
     {
       "id": "4VinwOQkHGg",
@@ -724,6 +724,16 @@
       "durationText": "40:18"
     },
     {
+      "id": "eg1zpgfzd30",
+      "title": "How To Draw 2027 Happy New Year Art Numbers!",
+      "channelName": "Vẽ · Art for Kids Hub",
+      "groupId": "ch:UC5XMF3Inoi8R9nSI8ChOsdQ",
+      "groupName": "Vẽ · Art for Kids Hub",
+      "thumbnail": "https://i.ytimg.com/vi/eg1zpgfzd30/hqdefault.jpg",
+      "durationSeconds": 689,
+      "durationText": "11:29"
+    },
+    {
       "id": "wTGTcLB1odM",
       "title": "Top 10 Drawing Lessons of 2026! 🎨 Art For Kids Hub",
       "channelName": "Vẽ · Art for Kids Hub",
@@ -862,16 +872,6 @@
       "thumbnail": "https://i.ytimg.com/vi/5jYyqfDI8Fo/hqdefault.jpg",
       "durationSeconds": 615,
       "durationText": "10:15"
-    },
-    {
-      "id": "0G_FsSKlTKA",
-      "title": "1 Hour Of Fall Drawing Fun! 🍂 | Volume 2 | Art For Kids Hub",
-      "channelName": "Vẽ · Art for Kids Hub",
-      "groupId": "ch:UC5XMF3Inoi8R9nSI8ChOsdQ",
-      "groupName": "Vẽ · Art for Kids Hub",
-      "thumbnail": "https://i.ytimg.com/vi/0G_FsSKlTKA/hqdefault.jpg",
-      "durationSeconds": 3851,
-      "durationText": "1:04:11"
     },
     {
       "id": "KAyEZ7vq5Tk",
@@ -1474,6 +1474,16 @@
       "durationText": "1:30:08"
     },
     {
+      "id": "Co3wClTr0ZU",
+      "title": "Peppa Pig Tales 2026 🤫 Peppa's SECRET Sleepover at the Science Museum! 🌌 BRAND NEW Tales Minisodes",
+      "channelName": "Peppa Pig · Tiếng Anh",
+      "groupId": "ch:UCAOtE1V7Ots4DjM8JLlrYgg",
+      "groupName": "Peppa Pig · Tiếng Anh",
+      "thumbnail": "https://i.ytimg.com/vi/Co3wClTr0ZU/hqdefault.jpg",
+      "durationSeconds": 7290,
+      "durationText": "2:01:30"
+    },
+    {
       "id": "ruSYf3P-pHA",
       "title": "Peppa Pig Goes to the ROLLER DISCO! 🪩 New Year's Special | BRAND NEW Stories | 3 Hours",
       "channelName": "Peppa Pig · Tiếng Anh",
@@ -1614,14 +1624,14 @@
       "durationText": "4:02:35"
     },
     {
-      "id": "aLslb_iIagw",
-      "title": "Peppa Pig Tales 🥕 Peppa Pig Learns to Make a CARROT CAKE! 🎂 | LEGO DUPLO Peppa Pig Minisodes",
-      "channelName": "Peppa Pig · Tiếng Anh",
-      "groupId": "ch:UCAOtE1V7Ots4DjM8JLlrYgg",
-      "groupName": "Peppa Pig · Tiếng Anh",
-      "thumbnail": "https://i.ytimg.com/vi/aLslb_iIagw/hqdefault.jpg",
-      "durationSeconds": 1813,
-      "durationText": "30:13"
+      "id": "_jCy13EczI4",
+      "title": "🐷マミーピッグは ねむりひめ？| ブラックベリーのき | 子ども向けアニメ | 赤ちゃんが泣き止む | ペッパピッグ - Peppa Pig Japanese",
+      "channelName": "Peppa Pig · Tiếng Nhật",
+      "groupId": "ch:UCldXjuJ7Qg8wTNktOnVXkGw",
+      "groupName": "Peppa Pig · Tiếng Nhật",
+      "thumbnail": "https://i.ytimg.com/vi/_jCy13EczI4/hqdefault.jpg",
+      "durationSeconds": 3795,
+      "durationText": "1:03:15"
     },
     {
       "id": "X46sB_gYLnA",
@@ -1762,16 +1772,6 @@
       "thumbnail": "https://i.ytimg.com/vi/kn2dTK1PHyo/hqdefault.jpg",
       "durationSeconds": 7305,
       "durationText": "2:01:45"
-    },
-    {
-      "id": "IhbhnnGScjU",
-      "title": "🕵️‍♀️しんじつは いつも ひとつ！| 今日も元気 | 人気エピソードまとめ | 子ども向けアニメ | 赤ちゃんが泣き止む | ペッパピッグ - Peppa Pig Japanese",
-      "channelName": "Peppa Pig · Tiếng Nhật",
-      "groupId": "ch:UCldXjuJ7Qg8wTNktOnVXkGw",
-      "groupName": "Peppa Pig · Tiếng Nhật",
-      "thumbnail": "https://i.ytimg.com/vi/IhbhnnGScjU/hqdefault.jpg",
-      "durationSeconds": 3436,
-      "durationText": "57:16"
     },
     {
       "id": "_JEnHH6qh4Q",
