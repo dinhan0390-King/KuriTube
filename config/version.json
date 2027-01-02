@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.4.1",
+  "versionCode": 8,
+  "versionName": "1.4.2",
   "apkUrl": "https://github.com/dinhan0390-King/KuriTube/releases/download/latest/KuriTube.apk",
-  "notes": "Sửa lỗi không phát được video (UNPLAYABLE) trên TV & Tablet — chuyển sang luồng HD 1080p không quảng cáo cực nhanh và ổn định."
+  "notes": "Chuyển sang phát Adaptive HLS (240p–1080p) + bộ đệm 60 giây để hết đứng hình 10s khi xem, và thêm 2 bộ Nhạc Ghibli thư giãn."
 }

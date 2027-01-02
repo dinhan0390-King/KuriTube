@@ -1,7 +1,7 @@
 {
   "version": 1,
   "appTitle": "KuriTube",
-  "generatedAt": "2027-01-02T01:55:06Z",
+  "generatedAt": "2027-01-02T03:16:34Z",
   "minDurationSeconds": 600,
   "maxVideosPerChannel": 15,
   "groups": [
@@ -9,13 +9,20 @@
       "id": "all",
       "name": "Tất cả",
       "icon": "✨",
-      "count": 182
+      "count": 205
     },
     {
       "id": "group:thomas-friends",
       "name": "Thomas & Friends",
       "count": 2,
       "icon": "🎵"
+    },
+    {
+      "id": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "name": "Ghibli Ngủ ngon · kno Piano",
+      "count": 8,
+      "icon": "🌙",
+      "color": "#8b5cf6"
     },
     {
       "id": "ch:UCPlwvN0w4qFSP1FllALB92w",
@@ -100,6 +107,13 @@
       "count": 15,
       "icon": "🐯",
       "color": "#fb923c"
+    },
+    {
+      "id": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "name": "Nhạc Ghibli · Piano",
+      "count": 15,
+      "icon": "🎹",
+      "color": "#6366f1"
     }
   ],
   "videos": [
@@ -122,6 +136,84 @@
       "thumbnail": "https://i.ytimg.com/vi/cbsWVsJ-P_o/hqdefault.jpg",
       "durationSeconds": 1851,
       "durationText": "30:51"
+    },
+    {
+      "id": "7voSN82FGF0",
+      "title": "Studio Ghibli Summer Night Piano Collection Sleep Meditation, Calm Music, Relaxing(No Mid-roll Ads)",
+      "channelName": "kno Piano Music",
+      "groupId": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "groupName": "Ghibli Ngủ ngon · kno Piano",
+      "thumbnail": "https://i.ytimg.com/vi/7voSN82FGF0/hqdefault.jpg",
+      "durationSeconds": 26291,
+      "durationText": "7:18:11"
+    },
+    {
+      "id": "B1go9DPd_xg",
+      "title": "Studio Ghibli Piano Collection ♫ Sleeping Music,Relaxing Music Covered by kno (No Mid-roll Ads)",
+      "channelName": "kno Piano Music",
+      "groupId": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "groupName": "Ghibli Ngủ ngon · kno Piano",
+      "thumbnail": "https://i.ytimg.com/vi/B1go9DPd_xg/hqdefault.jpg",
+      "durationSeconds": 27455,
+      "durationText": "7:37:35"
+    },
+    {
+      "id": "xT9uS7OuLkg",
+      "title": "Studio Ghibli Good Morning Piano Medley Nature Sounds Piano Covered by kno",
+      "channelName": "kno Piano Music",
+      "groupId": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "groupName": "Ghibli Ngủ ngon · kno Piano",
+      "thumbnail": "https://i.ytimg.com/vi/xT9uS7OuLkg/hqdefault.jpg",
+      "durationSeconds": 10688,
+      "durationText": "2:58:08"
+    },
+    {
+      "id": "NZXdonwaEhw",
+      "title": "Studio Ghibli  Piano Collection with Gentle Rain Sounds for Sleeping Piano Covered by kno",
+      "channelName": "kno Piano Music",
+      "groupId": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "groupName": "Ghibli Ngủ ngon · kno Piano",
+      "thumbnail": "https://i.ytimg.com/vi/NZXdonwaEhw/hqdefault.jpg",
+      "durationSeconds": 26637,
+      "durationText": "7:23:57"
+    },
+    {
+      "id": "QWsTLV8gwyU",
+      "title": "Studio Ghibli Summer Night Piano Collection with Gentle Ocean Sounds Piano Covered by kno",
+      "channelName": "kno Piano Music",
+      "groupId": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "groupName": "Ghibli Ngủ ngon · kno Piano",
+      "thumbnail": "https://i.ytimg.com/vi/QWsTLV8gwyU/hqdefault.jpg",
+      "durationSeconds": 26918,
+      "durationText": "7:28:38"
+    },
+    {
+      "id": "zkZyYRH_RMk",
+      "title": "Video YouTube",
+      "channelName": "Ghibli Ngủ ngon · kno Piano",
+      "groupId": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "groupName": "Ghibli Ngủ ngon · kno Piano",
+      "thumbnail": "https://i.ytimg.com/vi/zkZyYRH_RMk/hqdefault.jpg"
+    },
+    {
+      "id": "aH-bazfr5CQ",
+      "title": "Studio Ghibli Deep Sleep Piano Collection with Gentle Wave Sounds by kno",
+      "channelName": "kno Piano Music",
+      "groupId": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "groupName": "Ghibli Ngủ ngon · kno Piano",
+      "thumbnail": "https://i.ytimg.com/vi/aH-bazfr5CQ/hqdefault.jpg",
+      "durationSeconds": 26737,
+      "durationText": "7:25:37"
+    },
+    {
+      "id": "lD-_bVdSXN4",
+      "title": "Studio Ghibli Summer Night Piano Collection with gentle ocean wave and bonfire sounds by kno",
+      "channelName": "kno Piano Music",
+      "groupId": "pl:PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "groupName": "Ghibli Ngủ ngon · kno Piano",
+      "thumbnail": "https://i.ytimg.com/vi/lD-_bVdSXN4/hqdefault.jpg",
+      "durationSeconds": 27206,
+      "durationText": "7:33:26"
     },
     {
       "id": "onbVCbqMKIA",
@@ -1774,14 +1866,14 @@
       "durationText": "2:01:45"
     },
     {
-      "id": "_JEnHH6qh4Q",
-      "title": "Daniel Gets Excited for the Holidays! | Daniel Tiger's Neighbourhood",
+      "id": "I-MwKd0PALY",
+      "title": "Happy New Year, Neighbour! | Daniel Tiger's Neighbourhood",
       "channelName": "Cảm xúc · Daniel Tiger",
       "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
       "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/_JEnHH6qh4Q/hqdefault.jpg",
-      "durationSeconds": 922,
-      "durationText": "15:22"
+      "thumbnail": "https://i.ytimg.com/vi/I-MwKd0PALY/hqdefault.jpg",
+      "durationSeconds": 953,
+      "durationText": "15:53"
     },
     {
       "id": "sg5wq19Bync",
@@ -1812,6 +1904,16 @@
       "thumbnail": "https://i.ytimg.com/vi/QEOSivsCwmc/hqdefault.jpg",
       "durationSeconds": 3696,
       "durationText": "1:01:36"
+    },
+    {
+      "id": "_JEnHH6qh4Q",
+      "title": "Daniel Gets Excited for the Holidays! | Daniel Tiger's Neighbourhood",
+      "channelName": "Cảm xúc · Daniel Tiger",
+      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
+      "groupName": "Cảm xúc · Daniel Tiger",
+      "thumbnail": "https://i.ytimg.com/vi/_JEnHH6qh4Q/hqdefault.jpg",
+      "durationSeconds": 922,
+      "durationText": "15:22"
     },
     {
       "id": "L24BbFnWjP8",
@@ -1914,14 +2016,154 @@
       "durationText": "1:02:12"
     },
     {
-      "id": "dFI1iOLAW0I",
-      "title": "Daniel Changes his Baby Sisters Diaper! | Daniel Tiger's Neighbourhood",
-      "channelName": "Cảm xúc · Daniel Tiger",
-      "groupId": "ch:UCDqgSnRMGVx3dP4sn3ATZMA",
-      "groupName": "Cảm xúc · Daniel Tiger",
-      "thumbnail": "https://i.ytimg.com/vi/dFI1iOLAW0I/hqdefault.jpg",
-      "durationSeconds": 960,
-      "durationText": "16:00"
+      "id": "HHZb7NUas6I",
+      "title": "【広告なし】ジブリメドレーピアノ🎁史 上 最 高 のピアノジブリコレクション 🥀ジブリのベストピアノ曲 🎨 My neighbor Totoro, Howl’s Moving Castle",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/HHZb7NUas6I/hqdefault.jpg",
+      "durationSeconds": 13366,
+      "durationText": "3:42:46"
+    },
+    {
+      "id": "mJC_jT1O5WA",
+      "title": "【ジブリBGM】スタジオジブリ名曲ベストコレクション 🎹 何度でも聴きたくなる美しいピアノメドレー 🌸 魔女の宅急便・となりのトトロ",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/mJC_jT1O5WA/hqdefault.jpg",
+      "durationSeconds": 13846,
+      "durationText": "3:50:46"
+    },
+    {
+      "id": "01VVSK5mhn8",
+      "title": "ジブリピアノメドレー 📚 読書や勉強に寄り添う穏やかな音楽 ☀️ 心癒されるジブリ名曲集 🎹 千と千尋の神隠し・となりのトトロ・ハウルの動く城",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/01VVSK5mhn8/hqdefault.jpg",
+      "durationSeconds": 11493,
+      "durationText": "3:11:33"
+    },
+    {
+      "id": "wtlUFupZSSQ",
+      "title": "【広告なし】ジブリ名曲ピアノメドレー 🎹 心に残る美しいスタジオジブリ音楽 🎁 となりのトトロ・ハウルの動く城",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/wtlUFupZSSQ/hqdefault.jpg",
+      "durationSeconds": 11630,
+      "durationText": "3:13:50"
+    },
+    {
+      "id": "IIgNEBBD6Cs",
+      "title": "【広告なし】ジブリ名曲ピアノコレクション 🌱 心を優しく癒す美しいメロディー 🎹 読書・勉強・リラックスタイムにぴったりのBGM ✨ 魔女の宅急便・千と千尋の神隠し・となりのトトロ",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/IIgNEBBD6Cs/hqdefault.jpg",
+      "durationSeconds": 10912,
+      "durationText": "3:01:52"
+    },
+    {
+      "id": "xnY1ewqsd40",
+      "title": "【広告なし3時間】ジブリピアノコレクション 🎼 スタジオジブリの名曲ベストセレクション 🌿 何度でも聴きたくなる心安らぐ音楽 🎹 ハウルの動く城・千と千尋の神隠し・魔女の宅急便",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/xnY1ewqsd40/hqdefault.jpg",
+      "durationSeconds": 13712,
+      "durationText": "3:48:32"
+    },
+    {
+      "id": "T9DNStUuaI0",
+      "title": "スタジオジブリ名曲ピアノメドレー 🎹 心安らぐ美しい音楽 🌿 勉強・作業に集中したい時の癒しBGM ✨ ハウルの動く城・千と千尋の神隠し・魔女の宅急便",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/T9DNStUuaI0/hqdefault.jpg",
+      "durationSeconds": 11385,
+      "durationText": "3:09:45"
+    },
+    {
+      "id": "tA-9uRxfAUg",
+      "title": "【広告なし3時間】ジブリピアノメドレー 📚 勉強・仕事・読書に集中したい時のBGM 🎹 心地よいメロディーで穏やかな作業時間を 🌿 ハウルの動く城・千と千尋の神隠し・魔女の宅急便",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/tA-9uRxfAUg/hqdefault.jpg",
+      "durationSeconds": 13571,
+      "durationText": "3:46:11"
+    },
+    {
+      "id": "5BZUpmFsKbU",
+      "title": "Cerddoriaeth Nadolig Heddychlon 2027 🔥 Seiniau Lle Tân Clyd ar gyfer Ymlacio ❄️ Awyrgylch Gwyliau",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/5BZUpmFsKbU/hqdefault.jpg",
+      "durationSeconds": 13631,
+      "durationText": "3:47:11"
+    },
+    {
+      "id": "6r2poTSoHZE",
+      "title": "Cerddoriaeth Nadolig Heddychlon 2027 🔥 Seiniau Lle Tân Clyd ar gyfer Ymlacio ❄️ Awyrgylch Gwyliau",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/6r2poTSoHZE/hqdefault.jpg",
+      "durationSeconds": 13905,
+      "durationText": "3:51:45"
+    },
+    {
+      "id": "gcWvjwY-xrM",
+      "title": "Cerddoriaeth Nadolig Heddychlon 2027 🔥 Seiniau Lle Tân Clyd ar gyfer Ymlacio ❄️ Awyrgylch Gwyliau",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/gcWvjwY-xrM/hqdefault.jpg",
+      "durationSeconds": 11596,
+      "durationText": "3:13:16"
+    },
+    {
+      "id": "y2tqgz__ZDg",
+      "title": "Cerddoriaeth Nadolig Heddychlon 2027 🔥 Seiniau Lle Tân Clyd ar gyfer Ymlacio ❄️ Awyrgylch Gwyliau",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/y2tqgz__ZDg/hqdefault.jpg",
+      "durationSeconds": 11387,
+      "durationText": "3:09:47"
+    },
+    {
+      "id": "cOw9ietuF88",
+      "title": "[3 Hours, No Ads] Ghibli Piano Medley 🌅✨ A collection of popular Studio Ghibli songs ✨ Relaxing bac",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/cOw9ietuF88/hqdefault.jpg",
+      "durationSeconds": 11161,
+      "durationText": "3:06:01"
+    },
+    {
+      "id": "XrYyrHa5OVw",
+      "title": "[3 Hours] Studio Ghibli Piano Medley 💖 Beautiful Studio Ghibli music that touches the heart 🎹 Rela",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/XrYyrHa5OVw/hqdefault.jpg",
+      "durationSeconds": 13300,
+      "durationText": "3:41:40"
+    },
+    {
+      "id": "lPdcTMDEXLA",
+      "title": "宮崎駿アニメソング 🎹 心に響くジブリピアノ名曲ベストコレクション 💖 何度でも聴きたくなる懐かしいメロディー 🌿 ハウルの動く城・風立ちぬ・耳をすませば・となりのトトロ",
+      "channelName": "Nhạc Ghibli · Piano",
+      "groupId": "ch:UCzdvbI8jk4_WqkzWNwt7N7A",
+      "groupName": "Nhạc Ghibli · Piano",
+      "thumbnail": "https://i.ytimg.com/vi/lPdcTMDEXLA/hqdefault.jpg",
+      "durationSeconds": 11106,
+      "durationText": "3:05:06"
     }
   ]
 }

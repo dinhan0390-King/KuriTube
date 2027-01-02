@@ -87,9 +87,24 @@
       "channelId": "UCDqgSnRMGVx3dP4sn3ATZMA",
       "icon": "🐯",
       "color": "#fb923c"
+    },
+    {
+      "name": "Nhạc Ghibli · Piano",
+      "url": "https://www.youtube.com/channel/UCzdvbI8jk4_WqkzWNwt7N7A",
+      "channelId": "UCzdvbI8jk4_WqkzWNwt7N7A",
+      "icon": "🎹",
+      "color": "#6366f1"
     }
   ],
-  "playlists": [],
+  "playlists": [
+    {
+      "name": "Ghibli Ngủ ngon · kno Piano",
+      "url": "https://www.youtube.com/playlist?list=PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "playlistId": "PL_FyGIqF25ozRO1usmRL0ocQN2EfZ5G9-",
+      "icon": "🌙",
+      "color": "#8b5cf6"
+    }
+  ],
   "videos": [
     {
       "url": "https://www.youtube.com/watch?v=ArkvUowYr_A&list=RDArkvUowYr_A&start_radio=1",

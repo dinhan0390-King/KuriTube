@@ -18,11 +18,13 @@ import androidx.media3.common.PlaybackException;
 import androidx.media3.common.Player;
 import androidx.media3.common.util.UnstableApi;
 import androidx.media3.datasource.okhttp.OkHttpDataSource;
+import androidx.media3.exoplayer.DefaultLoadControl;
 import androidx.media3.exoplayer.ExoPlayer;
 import androidx.media3.exoplayer.hls.HlsMediaSource;
 import androidx.media3.exoplayer.source.MediaSource;
 import androidx.media3.exoplayer.source.MergingMediaSource;
 import androidx.media3.exoplayer.source.ProgressiveMediaSource;
+import androidx.media3.exoplayer.trackselection.DefaultTrackSelector;
 import androidx.media3.ui.PlayerView;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
@@ -345,7 +347,16 @@ public class NativePlayerPlugin extends Plugin {
         OkHttpDataSource.Factory dataSourceFactory =
             new OkHttpDataSource.Factory(client).setUserAgent(IOS_PRODUCER_UA);
 
-        // Priority 1: Best adaptive video (<= 1080p, prefer H.264 MP4) + best audio (prefer original/default M4A)
+        // Priority 1: Adaptive HLS (240p..1080p) — eliminates YouTube progressive HTTP throttling stalls
+        String hlsUrl = streamingData.optString("hlsManifestUrl", "");
+        if (!hlsUrl.isEmpty()) {
+            Log.i(TAG, "Using Adaptive HLS for " + videoId);
+            return new HlsMediaSource.Factory(dataSourceFactory)
+                .setAllowChunklessPreparation(true)
+                .createMediaSource(MediaItem.fromUri(Uri.parse(hlsUrl)));
+        }
+
+        // Priority 2: Best adaptive video (<= 1080p, prefer H.264 MP4) + best audio (prefer original/default M4A)
         JSONArray adaptiveFormats = streamingData.optJSONArray("adaptiveFormats");
         if (adaptiveFormats != null && adaptiveFormats.length() > 0) {
             String bestVideoUrl = null;
@@ -397,7 +408,7 @@ public class NativePlayerPlugin extends Plugin {
             }
         }
 
-        // Priority 2: Progressive muxed formats
+        // Priority 3: Progressive muxed formats
         JSONArray formats = streamingData.optJSONArray("formats");
         if (formats != null && formats.length() > 0) {
             String bestUrl = null;
@@ -420,13 +431,6 @@ public class NativePlayerPlugin extends Plugin {
                 return new ProgressiveMediaSource.Factory(dataSourceFactory)
                     .createMediaSource(MediaItem.fromUri(Uri.parse(bestUrl)));
             }
-        }
-
-        // Priority 3: HLS manifest
-        String hlsUrl = streamingData.optString("hlsManifestUrl", "");
-        if (!hlsUrl.isEmpty()) {
-            return new HlsMediaSource.Factory(dataSourceFactory)
-                .createMediaSource(MediaItem.fromUri(Uri.parse(hlsUrl)));
         }
 
         return null;
@@ -530,7 +534,19 @@ public class NativePlayerPlugin extends Plugin {
                 .setUsage(C.USAGE_MEDIA)
                 .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
                 .build();
+            DefaultLoadControl loadControl = new DefaultLoadControl.Builder()
+                .setBufferDurationsMs(30_000, 60_000, 1_500, 2_500)
+                .build();
+            DefaultTrackSelector trackSelector = new DefaultTrackSelector(getContext());
+            trackSelector.setParameters(
+                trackSelector.buildUponParameters()
+                    .setMaxVideoSize(1920, 1080)
+                    .setMaxVideoFrameRate(60)
+                    .build()
+            );
             player = new ExoPlayer.Builder(getContext())
+                .setTrackSelector(trackSelector)
+                .setLoadControl(loadControl)
                 .setAudioAttributes(audioAttrs, true)
                 .build();
             player.addListener(new Player.Listener() {
